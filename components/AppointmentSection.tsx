@@ -31,8 +31,7 @@ export function AppointmentSection({
       `Phone: ${phone.trim()}`,
       `Treatment: ${treatment}`,
       `Preferred time: ${slot}`,
-    ].join('
-');
+    ].join('\n');
     const url = `https://wa.me/${CLINIC.whatsappNumber}?text=${encodeURIComponent(message)}`;
     setSubmittedUrl(url);
     window.open(url, '_blank', 'noopener,noreferrer');
