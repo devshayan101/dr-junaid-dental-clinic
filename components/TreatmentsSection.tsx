@@ -1,122 +1,118 @@
 'use client';
 
-import { useState } from 'react';
-import { AnimatePresence, motion } from 'motion/react';
-import { ArrowRight, Gem, ShieldPlus, Smile, Sparkles, Stethoscope } from 'lucide-react';
+import React, { useState } from 'react';
+import { motion, AnimatePresence } from 'motion/react';
 import { TREATMENTS, TreatmentItem } from '@/data/clinic';
 
-const ICON_MAP = {
-  sparkles: Sparkles,
-  'shield-plus': ShieldPlus,
-  gem: Gem,
-  stethoscope: Stethoscope,
-  smile: Smile,
-};
+const CATEGORIES: { id: 'all' | TreatmentItem['category']; label: string }[] = [
+  { id: 'all', label: 'All treatments' },
+  { id: 'implants', label: 'Implants' },
+  { id: 'root-canal', label: 'Root canal' },
+  { id: 'preventive', label: 'Preventive' },
+  { id: 'family', label: 'Family' },
+];
 
-const CATEGORIES = [
-  { id: 'all', label: 'All Treatments' },
-  { id: 'implants', label: 'Dental Implants' },
-  { id: 'rct', label: 'Painless RCT' },
-  { id: 'prosthodontics', label: 'Crowns & Prosthodontics' },
-  { id: 'surgery', label: 'Surgery & Family Care' },
-] as const;
+export function TreatmentsSection({
+  onSelectTreatment,
+}: {
+  onSelectTreatment: (treatmentName: string) => void;
+}) {
+  const [active, setActive] = useState<'all' | TreatmentItem['category']>('all');
 
-export function TreatmentsSection({ onSelectTreatment }: { onSelectTreatment: (title: string) => void }) {
-  const [filter, setFilter] = useState<string>('all');
-  const filtered: TreatmentItem[] =
-    filter === 'all' ? TREATMENTS : TREATMENTS.filter((t) => t.category === filter);
+  const visible =
+    active === 'all'
+      ? TREATMENTS
+      : TREATMENTS.filter((item) => item.category === active);
 
   return (
-    <section id="treatments" className="py-16 sm:py-24 bg-ivory-50">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
-          <div className="max-w-2xl">
-            <p className="text-sm font-semibold text-gold-700 mb-2">Specialized treatments</p>
-            <h2 className="font-serif text-3xl sm:text-5xl font-bold text-navy-900 leading-tight">
-              Comprehensive Dental &amp; Implant Solutions
+    <section id="treatments" className="border-b border-hairline py-16 lg:py-20">
+      <div className="mx-auto max-w-[1160px] px-6">
+        <div className="flex flex-col justify-between gap-6 pb-8 md:flex-row md:items-end">
+          <div className="max-w-[56ch]">
+            <h2 className="font-serif text-[32px] font-medium leading-[1.2] text-ink-primary sm:text-[38px]">
+              Clinical treatments tailored to comfort
             </h2>
-            <p className="text-slate-600 mt-3 text-base">
-              Filter by clinical specialty or select any treatment to pre-fill your WhatsApp appointment request.
+            <p className="mt-3 text-[16px] leading-[1.6] text-ink-secondary">
+              From single-tooth implants to gentle root canals and routine cleanings, every visit starts with a plain explanation of your options.
             </p>
           </div>
-          <p className="text-sm font-medium text-slate-500">
-            Showing <span className="font-bold text-navy-900">{filtered.length}</span> clinical services
-          </p>
-        </div>
 
-        <div className="flex flex-wrap gap-2 mb-10" role="tablist" aria-label="Treatment categories">
-          {CATEGORIES.map((c) => {
-            const active = filter === c.id;
-            return (
-              <button
-                key={c.id}
-                type="button"
-                role="tab"
-                aria-selected={active}
-                onClick={() => setFilter(c.id)}
-                className={`relative px-4 py-2 rounded-full text-sm font-semibold transition-colors ${
-                  active ? 'text-gold-300' : 'text-slate-700 hover:text-navy-900 bg-white border border-ivory-200'
-                }`}
-              >
-                {active && (
-                  <motion.span
-                    layoutId="treatment-filter-pill"
-                    transition={{ type: 'spring', stiffness: 450, damping: 34 }}
-                    className="absolute inset-0 rounded-full bg-navy-900 -z-0"
-                  />
-                )}
-                <span className="relative z-10">{c.label}</span>
-              </button>
-            );
-          })}
-        </div>
-
-        <motion.div layout className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-          <AnimatePresence mode="popLayout">
-            {filtered.map((t) => {
-              const Icon = ICON_MAP[t.icon];
+          <div
+            role="tablist"
+            aria-label="Filter treatments"
+            className="flex flex-wrap gap-1 border-b border-hairline pb-1"
+          >
+            {CATEGORIES.map((cat) => {
+              const isSelected = active === cat.id;
               return (
-                <motion.article
-                  key={t.id}
-                  layout
-                  initial={{ opacity: 0, y: 18, scale: 0.98 }}
-                  animate={{ opacity: 1, y: 0, scale: 1 }}
-                  exit={{ opacity: 0, scale: 0.96 }}
-                  transition={{ type: 'spring', stiffness: 360, damping: 30 }}
-                  whileHover={{ y: -4 }}
-                  className="bg-white rounded-3xl p-7 border border-ivory-200 shadow-sm hover:shadow-md hover:border-gold-400/60 transition-shadow flex flex-col justify-between"
+                <button
+                  key={cat.id}
+                  role="tab"
+                  type="button"
+                  aria-selected={isSelected}
+                  onClick={() => setActive(cat.id)}
+                  className={`relative px-3.5 py-2 text-sm font-medium transition-[color] duration-[160ms] ${
+                    isSelected
+                      ? 'text-accent'
+                      : 'text-ink-muted hover:text-ink-primary'
+                  }`}
                 >
-                  <div>
-                    <div className="flex items-center justify-between gap-3 mb-4">
-                      <span className="text-xs font-semibold px-3 py-1 rounded-full bg-ivory-100 text-gold-700">
-                        {t.tag}
-                      </span>
-                      <span className="w-9 h-9 rounded-xl bg-navy-900/5 text-navy-900 flex items-center justify-center">
-                        <Icon className="w-4 h-4" />
-                      </span>
-                    </div>
-                    <h3 className="font-serif text-2xl sm:text-3xl font-bold text-navy-900 leading-snug mb-2.5">
-                      {t.title}
-                    </h3>
-                    <p className="text-sm text-slate-600 leading-relaxed mb-6">{t.desc}</p>
-                  </div>
-                  <div className="pt-4 border-t border-ivory-200 flex items-center justify-between gap-2">
-                    <span className="text-xs font-semibold text-gold-700">{t.highlight}</span>
-                    <motion.button
-                      type="button"
-                      whileTap={{ scale: 0.94 }}
-                      onClick={() => onSelectTreatment(t.title)}
-                      className="inline-flex items-center gap-1 text-xs font-bold text-navy-900 hover:text-gold-700 transition-colors"
-                    >
-                      <span>Book</span>
-                      <ArrowRight className="w-3.5 h-3.5" />
-                    </motion.button>
-                  </div>
-                </motion.article>
+                  {cat.label}
+                  {isSelected && (
+                    <motion.span
+                      layoutId="treatment-tab-underline"
+                      transition={{ duration: 0.2, ease: [0.22, 1, 0.36, 1] }}
+                      className="absolute inset-x-2 -bottom-[5px] h-[2px] bg-accent"
+                    />
+                  )}
+                </button>
               );
             })}
-          </AnimatePresence>
-        </motion.div>
+          </div>
+        </div>
+
+        <AnimatePresence mode="wait">
+          <motion.div
+            key={active}
+            initial={{ opacity: 0, y: 8 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -4 }}
+            transition={{ duration: 0.2, ease: [0.22, 1, 0.36, 1] }}
+            className="grid grid-cols-1 gap-x-10 gap-y-6 border-t border-hairline pt-8 md:grid-cols-2"
+          >
+            {visible.map((item) => (
+              <article
+                key={item.id}
+                className="flex flex-col justify-between gap-4 border-b border-hairline pb-6"
+              >
+                <div>
+                  <div className="flex items-baseline justify-between gap-4">
+                    <h3 className="text-[18px] font-medium text-ink-primary">
+                      {item.name}
+                    </h3>
+                    <span className="shrink-0 text-[13px] text-ink-muted">
+                      {item.categoryLabel}
+                    </span>
+                  </div>
+                  <p className="mt-2 text-[15px] leading-[1.6] text-ink-secondary">
+                    {item.summary}
+                  </p>
+                </div>
+
+                <div className="flex items-center justify-between gap-4 text-sm">
+                  <span className="text-ink-muted">{item.visitNote}</span>
+                  <a
+                    href="#visit"
+                    onClick={() => onSelectTreatment(item.name)}
+                    className="font-medium text-accent transition-[color] duration-[160ms] hover:text-accent-hover"
+                  >
+                    Request visit
+                  </a>
+                </div>
+              </article>
+            ))}
+          </motion.div>
+        </AnimatePresence>
       </div>
     </section>
   );

@@ -8,28 +8,34 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
-        navy: {
-          950: '#060E1B',
-          900: '#0B192C',
-          800: '#132744',
-          700: '#1D3961',
+        canvas: 'var(--bg-canvas)',
+        surface: 'var(--bg-surface)',
+        elevated: 'var(--bg-elevated)',
+        ink: {
+          primary: 'var(--ink-primary)',
+          secondary: 'var(--ink-secondary)',
+          muted: 'var(--ink-muted)',
         },
-        gold: {
-          300: '#F5E09B',
-          400: '#E5C158',
-          500: '#D4AF37',
-          600: '#B58D22',
-          700: '#8E6D18',
-        },
-        ivory: {
-          50: '#FCFBF8',
-          100: '#F7F4ED',
-          200: '#ECE6D8',
+        accent: {
+          DEFAULT: 'var(--accent)',
+          hover: 'var(--accent-hover)',
+          tint: 'var(--accent-tint)',
+          on: 'var(--accent-on)',
         },
       },
+      borderColor: {
+        hairline: 'var(--border-hairline)',
+        strong: 'var(--border-strong)',
+      },
+      borderRadius: {
+        panel: 'var(--radius-panel)',
+        card: 'var(--radius-card)',
+        control: 'var(--radius-control)',
+        inner: 'var(--radius-inner)',
+      },
       fontFamily: {
-        serif: ['var(--font-serif)', 'Georgia', 'serif'],
-        sans: ['var(--font-sans)', 'system-ui', 'sans-serif'],
+        serif: ['var(--font-serif)'],
+        sans: ['var(--font-sans)'],
       },
     },
   },

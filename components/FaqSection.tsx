@@ -1,53 +1,55 @@
 'use client';
 
-import { useState } from 'react';
-import { AnimatePresence, motion } from 'motion/react';
+import React, { useState } from 'react';
 import { ChevronDown } from 'lucide-react';
+import { motion, AnimatePresence } from 'motion/react';
 import { FAQS } from '@/data/clinic';
 
 export function FaqSection() {
-  const [openIndex, setOpenIndex] = useState<number | null>(0);
+  const [openId, setOpenId] = useState<string | null>(FAQS[0].id);
 
   return (
-    <section id="faq" className="py-16 sm:py-24 bg-ivory-50">
-      <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="text-center mb-10">
-          <p className="text-sm font-semibold text-gold-700 mb-2">Patient questions</p>
-          <h2 className="font-serif text-3xl sm:text-5xl font-bold text-navy-900">
-            Frequently Asked Questions
+    <section id="questions" className="border-b border-hairline bg-surface py-16 lg:py-20">
+      <div className="mx-auto grid max-w-[1160px] grid-cols-1 gap-10 px-6 lg:grid-cols-[minmax(0,4fr)_minmax(0,8fr)]">
+        <div>
+          <h2 className="font-serif text-[32px] font-medium leading-[1.2] text-ink-primary sm:text-[38px]">
+            Common questions
           </h2>
+          <p className="mt-3 text-[15px] leading-[1.6] text-ink-secondary">
+            Practical details on clinic hours, directions in Bijlipura, and preparing for your visit.
+          </p>
         </div>
 
-        <div className="space-y-3.5">
-          {FAQS.map((item, idx) => {
-            const open = openIndex === idx;
+        <div className="divide-y divide-[color:var(--border-hairline)] border-y border-hairline">
+          {FAQS.map((item) => {
+            const isOpen = openId === item.id;
             return (
-              <div key={item.q} className="bg-white rounded-2xl border border-ivory-200 shadow-sm overflow-hidden">
+              <div key={item.id}>
                 <button
                   type="button"
-                  onClick={() => setOpenIndex(open ? null : idx)}
-                  aria-expanded={open}
-                  className="w-full px-6 py-5 text-left flex items-center justify-between gap-4"
+                  aria-expanded={isOpen}
+                  onClick={() => setOpenId(isOpen ? null : item.id)}
+                  className="flex w-full items-center justify-between gap-4 py-5 text-left text-[16px] font-medium text-ink-primary transition-[color] duration-[160ms] hover:text-accent"
                 >
-                  <span className="font-semibold text-navy-900 text-sm sm:text-base">{item.q}</span>
-                  <motion.span
-                    animate={{ rotate: open ? 180 : 0 }}
-                    transition={{ duration: 0.22, ease: [0.16, 1, 0.3, 1] }}
-                    className="text-gold-700 shrink-0"
-                  >
-                    <ChevronDown className="w-5 h-5" />
-                  </motion.span>
+                  <span>{item.question}</span>
+                  <ChevronDown
+                    size={18}
+                    strokeWidth={1.5}
+                    className={`shrink-0 text-ink-muted transition-transform duration-[180ms] ${
+                      isOpen ? 'rotate-180 text-accent' : ''
+                    }`}
+                  />
                 </button>
                 <AnimatePresence initial={false}>
-                  {open && (
+                  {isOpen && (
                     <motion.div
-                      initial={{ height: 0, opacity: 0 }}
-                      animate={{ height: 'auto', opacity: 1 }}
-                      exit={{ height: 0, opacity: 0 }}
-                      transition={{ duration: 0.24, ease: [0.16, 1, 0.3, 1] }}
-                      className="overflow-hidden"
+                      initial={{ opacity: 0, y: -4 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      exit={{ opacity: 0, y: -4 }}
+                      transition={{ duration: 0.18, ease: [0.22, 1, 0.36, 1] }}
+                      className="pb-5 pr-8 text-[15px] leading-[1.65] text-ink-secondary"
                     >
-                      <div className="px-6 pb-5 text-sm text-slate-600 leading-relaxed">{item.a}</div>
+                      {item.answer}
                     </motion.div>
                   )}
                 </AnimatePresence>

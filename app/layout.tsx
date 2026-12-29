@@ -3,9 +3,9 @@ import { MotionProvider } from '@/components/MotionProvider';
 import './globals.css';
 
 export const metadata: Metadata = {
-  title: 'Dr. Junaid Alam Khan — Dental Care Clinic & Implant Centre | Shahjahanpur',
+  title: 'Dr. Junaid Alam Khan — Dental Care Clinic & Implant Centre, Shahjahanpur',
   description:
-    'Rated 5.0 stars by 281+ patients in Shahjahanpur. Dental Implants, Painless Root Canal Treatment (RCT), Ceramic Crowns & Family Dentistry opposite Old District Hospital, Bijlipura.',
+    'Dental implants, painless root canal treatment, crowns, and family dentistry opposite Old District Hospital, Bijlipura, Shahjahanpur. Rated 5.0 from 281 Google reviews.',
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
@@ -15,11 +15,11 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
         <link
-          href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600;1,700&family=Inter:wght@400;500;600;700&display=swap"
+          href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap"
           rel="stylesheet"
         />
       </head>
-      <body className="font-sans antialiased selection:bg-gold-400/30 selection:text-navy-900">
+      <body className="antialiased">
         <MotionProvider>{children}</MotionProvider>
       </body>
     </html>
